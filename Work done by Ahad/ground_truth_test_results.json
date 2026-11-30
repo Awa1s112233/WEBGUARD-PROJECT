@@ -1,0 +1,93 @@
+{
+    "evaluation": "Controlled Ground Truth Tests",
+    "methodology": "Expected behavior defined from the implemented scanner rules.",
+    "total_tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "profile_accuracy": 1.0,
+    "true_positives": 7,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "results": [
+        {
+            "test_id": "GT-01",
+            "endpoint": "HTML",
+            "expected_profile": "html_page",
+            "actual_profile": "html_page",
+            "profile_passed": true,
+            "expected_findings": [
+                "Missing Content-Security-Policy header",
+                "Missing Referrer-Policy header",
+                "Missing X-Content-Type-Options header",
+                "Missing X-Frame-Options header"
+            ],
+            "actual_findings": [
+                "Missing Content-Security-Policy header",
+                "Missing Referrer-Policy header",
+                "Missing X-Content-Type-Options header",
+                "Missing X-Frame-Options header"
+            ],
+            "true_positives": 4,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "finding_titles_passed": true,
+            "passed": true
+        },
+        {
+            "test_id": "GT-02",
+            "endpoint": "JSON API",
+            "expected_profile": "json_api",
+            "actual_profile": "json_api",
+            "profile_passed": true,
+            "expected_findings": [
+                "Cache-Control not specified on API response",
+                "Missing X-Content-Type-Options header"
+            ],
+            "actual_findings": [
+                "Cache-Control not specified on API response",
+                "Missing X-Content-Type-Options header"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "finding_titles_passed": true,
+            "passed": true
+        },
+        {
+            "test_id": "GT-03",
+            "endpoint": "Redirect",
+            "expected_profile": "redirect",
+            "actual_profile": "redirect",
+            "profile_passed": true,
+            "expected_findings": [],
+            "actual_findings": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "finding_titles_passed": true,
+            "passed": true
+        },
+        {
+            "test_id": "GT-04",
+            "endpoint": "Other Resource",
+            "expected_profile": "other_resource",
+            "actual_profile": "other_resource",
+            "profile_passed": true,
+            "expected_findings": [
+                "Missing X-Content-Type-Options header"
+            ],
+            "actual_findings": [
+                "Missing X-Content-Type-Options header"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "finding_titles_passed": true,
+            "passed": true
+        }
+    ],
+    "limitation": "Expected findings are based on implemented scanner rules. These controlled tests verify expected behavior, not independent real-world vulnerability accuracy."
+}
