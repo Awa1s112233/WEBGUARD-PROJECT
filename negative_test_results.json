@@ -1,0 +1,35 @@
+{
+    "evaluation": "Controlled Negative Tests",
+    "total_tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "results": [
+        {
+            "endpoint": "Secure HTML",
+            "expected_profile": "html_page",
+            "actual_profile": "html_page",
+            "expected_findings": 0,
+            "actual_findings": 0,
+            "passed": true,
+            "finding_titles": []
+        },
+        {
+            "endpoint": "Secure JSON API",
+            "expected_profile": "json_api",
+            "actual_profile": "json_api",
+            "expected_findings": 0,
+            "actual_findings": 0,
+            "passed": true,
+            "finding_titles": []
+        },
+        {
+            "endpoint": "Secure Resource",
+            "expected_profile": "other_resource",
+            "actual_profile": "other_resource",
+            "expected_findings": 0,
+            "actual_findings": 0,
+            "passed": true,
+            "finding_titles": []
+        }
+    ]
+}
