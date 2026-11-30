@@ -1,0 +1,90 @@
+{
+    "evaluation": "WebGuard Ground Truth Test Definitions",
+    "methodology": "Expected behavior defined from the implemented scanner rules.",
+    "security_headers": {
+        "Content-Security-Policy": {
+            "severity": "Medium",
+            "description": "The response does not include a Content-Security-Policy header. CSP can help restrict the sources from which a browser loads content. Its absence alone does not prove an exploitable vulnerability.",
+            "remediation": "Review the application's content requirements and configure an appropriate Content-Security-Policy. Consider report-only mode before enforcing a new policy."
+        },
+        "X-Content-Type-Options": {
+            "severity": "Low",
+            "description": "The response does not include X-Content-Type-Options. Without this header, browsers may perform MIME-type sniffing in situations where that behavior could create risk.",
+            "remediation": "Where appropriate, configure X-Content-Type-Options: nosniff and ensure the server returns correct Content-Type values."
+        },
+        "X-Frame-Options": {
+            "severity": "Low",
+            "description": "The response does not include X-Frame-Options. Depending on other protections and application behavior, this may increase exposure to clickjacking.",
+            "remediation": "Configure an appropriate X-Frame-Options policy or use the Content-Security-Policy frame-ancestors directive."
+        },
+        "Strict-Transport-Security": {
+            "severity": "Low",
+            "description": "The HTTPS response does not include Strict-Transport-Security. HSTS can instruct browsers to use HTTPS for future requests. This check is applicable to HTTPS responses.",
+            "remediation": "For HTTPS deployments, consider configuring an appropriate Strict-Transport-Security policy after confirming that the domain and its subdomains support HTTPS as intended."
+        },
+        "Referrer-Policy": {
+            "severity": "Low",
+            "description": "The response does not explicitly include Referrer-Policy. The browser's default behavior may still provide protection, so the missing header alone does not prove information disclosure.",
+            "remediation": "Consider configuring Referrer-Policy: strict-origin-when-cross-origin, or another policy suited to the application's privacy and navigation requirements."
+        }
+    },
+    "cases": [
+        {
+            "id": "GT-01",
+            "endpoint_type": "HTML",
+            "expected_profile": "html_page",
+            "expected_checks": [
+                "content_security_policy",
+                "x_content_type_options",
+                "x_frame_options",
+                "referrer_policy",
+                "https_hsts_applicability"
+            ],
+            "expected_findings": [
+                "Missing Content-Security-Policy header",
+                "Missing X-Content-Type-Options header",
+                "Missing X-Frame-Options header",
+                "Missing Referrer-Policy header"
+            ],
+            "protocol": "HTTP"
+        },
+        {
+            "id": "GT-02",
+            "endpoint_type": "JSON API",
+            "expected_profile": "json_api",
+            "expected_checks": [
+                "x_content_type_options",
+                "cache_control_for_api_response"
+            ],
+            "expected_findings": [
+                "Missing X-Content-Type-Options header",
+                "Cache-Control not specified on API response"
+            ],
+            "protocol": "HTTP"
+        },
+        {
+            "id": "GT-03",
+            "endpoint_type": "Redirect",
+            "expected_profile": "redirect",
+            "expected_checks": [
+                "record_redirect_status",
+                "record_location_header"
+            ],
+            "expected_findings": [],
+            "protocol": "HTTP"
+        },
+        {
+            "id": "GT-04",
+            "endpoint_type": "Other Resource",
+            "expected_profile": "other_resource",
+            "expected_checks": [
+                "x_content_type_options",
+                "cache_control_metadata"
+            ],
+            "expected_findings": [
+                "Missing X-Content-Type-Options header"
+            ],
+            "protocol": "HTTP"
+        }
+    ]
+}
